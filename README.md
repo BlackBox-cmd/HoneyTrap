@@ -200,6 +200,7 @@ The bot needs the following permissions:
 | Ban Members | Banning users |
 | Send Messages | Sending DMs and logging |
 | Manage Messages | Deleting messages |
+| Read Message History | Processing message content |
 
 ## Known Limitations
 
@@ -306,7 +307,6 @@ Before deploying to production:
 - [ ] Review bot permissions are correct
 - [ ] Set up external logging/monitoring (e.g., Uptime Kuma)
 - [ ] Plan migration to SQLite/PostgreSQL if scaling beyond single instance
-| Read Message History | Processing message content |
 
 **Permission Check**: The bot automatically validates it has required permissions for the configured action and warns admins if they're missing.
 
@@ -320,7 +320,8 @@ The bot will:
 1. Log in and display ready status
 2. Set activity to "watching for spammers 🪤"
 3. Load the honeytrap cog
-4. Start listening for messages5. (Optional) Send heartbeats to Uptime Kuma if configured
+4. Start listening for messages
+5. (Optional) Send heartbeats to Uptime Kuma if configured
 
 ## Uptime Monitoring (Uptime Kuma)
 
