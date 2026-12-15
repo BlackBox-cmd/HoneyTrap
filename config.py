@@ -19,7 +19,7 @@ if not DISCORD_TOKEN:
 PREFIX = os.getenv("PREFIX", "!")
 
 # Bot version
-BOT_VERSION = os.getenv("BOT_VERSION", "1.1.1")
+BOT_VERSION = os.getenv("BOT_VERSION", "1.2.1")
 
 # Uptime Kuma configuration
 UPTIME_KUMA_ENABLED = os.getenv("UPTIME_KUMA_ENABLED", "false").lower() == "true"

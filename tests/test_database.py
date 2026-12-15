@@ -200,23 +200,20 @@ class TestDatabaseCounterMessage:
 
 
 class TestDatabasePersistence:
-    """Tests for data persistence to JSON file"""
+    """Tests for data persistence to SQLite database"""
     
-    def test_data_persists_after_reload(self, temp_config_file):
+    def test_data_persists_after_reload(self, temp_db_file):
         """Test that data persists after database reload"""
         # Create database and set config
-        db1 = HoneytrapDatabase()
-        db1.config_file = temp_config_file
+        db1 = HoneytrapDatabase(db_file=temp_db_file)
         db1.set_honeytrap(
             guild_id=123456789,
             honeytrap_channel_id=555555555,
             action_type="timeout",
         )
         
-        # Create new database instance with same config file
-        db2 = HoneytrapDatabase()
-        db2.config_file = temp_config_file
-        db2.data = db2._load_data()
+        # Create new database instance with same database file
+        db2 = HoneytrapDatabase(db_file=temp_db_file)
         
         config = db2.get_honeytrap(123456789)
         

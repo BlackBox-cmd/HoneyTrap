@@ -4,6 +4,7 @@
 
 # HoneyTrap runtime data (contains real server/channel IDs - do not publish)
 honeytrap_config.json
+honeytrap.db
 
 # Flowbaby agent data
 .flowbaby/

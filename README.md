@@ -159,7 +159,7 @@ Log the action
 
 ## Configuration Storage
 
-Honeytrap configurations are stored in `honeytrap_config.json`:
+Honeytrap configurations are stored in a SQLite database (`honeytrap.db`):
 
 ```json
 {
@@ -168,10 +168,14 @@ Honeytrap configurations are stored in `honeytrap_config.json`:
     "log_channel_id": 987654321,
     "action_type": "timeout",
     "custom_message": "Optional custom message",
-    "enabled": true
+    "enabled": true,
+    "action_count": 1,
+    "counter_message_id": 1537647022700625931
   }
 }
 ```
+
+The database layer is thread-safe and suitable for single-instance deployments.
 
 ## Project Structure
 
@@ -181,7 +185,8 @@ honeytrap-bot/
 ├── config.py               # Configuration settings
 ├── requirements.txt        # Python dependencies
 ├── .env.example           # Environment variables template
-├── honeytrap_config.json  # Honeytrap configurations (auto-generated)
+├── honeytrap_config.json  # Honeytrap configurations (legacy, auto-generated)
+├── honeytrap.db           # SQLite database (auto-generated)
 ├── cogs/
 │   └── honeytrap.py       # Honeytrap cog (commands & listeners)
 └── utils/
@@ -204,34 +209,32 @@ The bot needs the following permissions:
 
 ## Known Limitations
 
-⚠️ **IMPORTANT**: This bot uses JSON file-based storage and is optimized for **single-instance deployments**.
+⚠️ **IMPORTANT**: This bot uses SQLite file-based storage and is optimized for **single-instance deployments**.
 
 ### Current Constraints
 
-1. **JSON Storage** (`honeytrap_config.json`)
-   - Not suitable for production deployments at scale
-   - Not thread-safe across multiple bot instances
+1. **SQLite Storage** (`honeytrap.db`)
+   - Not suitable for production deployments at scale with multiple concurrent writers
    - No built-in backup/recovery mechanism
    - Configuration data persists only locally
 
 2. **Single-Instance Only**
-   - The database layer includes basic thread-safety (threading.Lock) for single-process use
-   - Running multiple bot instances against the same JSON file will cause data loss/corruption
+   - The database layer includes thread-safety (threading.Lock) for single-process use
+   - Running multiple bot instances against the same SQLite file may cause database locking issues
    - No distributed locking mechanism
 
 3. **No Persistence Between Restarts**
-   - Configurations are preserved in JSON
+   - Configurations are preserved in SQLite
    - In-memory state (like active tasks) is lost on restart
 
 ### Migration Path
 
 For production deployment at scale, consider migrating to:
-- **SQLite** (simple, self-contained, suitable for small deployments)
 - **PostgreSQL** (recommended for multi-instance, production use)
 
 This requires:
 1. Creating a new database schema
-2. Replacing `HoneytrapDatabase` with a database adapter
+2. Replacing `HoneytrapDatabase` with a PostgreSQL adapter
 3. Implementing proper connection pooling
 4. Adding transaction support for thread-safe operations
 

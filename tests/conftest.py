@@ -94,15 +94,15 @@ def mock_message():
 
 
 @pytest.fixture
-def temp_config_file(tmp_path):
-    """Create a temporary config file for testing"""
-    config_file = tmp_path / "honeytrap_config.json"
-    return str(config_file)
+def temp_db_file(tmp_path):
+    """Create a temporary SQLite database path for testing"""
+    db_file = tmp_path / "honeytrap.db"
+    return str(db_file)
 
 
 @pytest.fixture
-def mock_database(temp_config_file, monkeypatch):
-    """Create a HoneytrapDatabase instance with temporary config file"""
-    monkeypatch.setattr("utils.database.CONFIG_FILE", temp_config_file)
+def mock_database(temp_db_file, monkeypatch):
+    """Create a HoneytrapDatabase instance with temporary SQLite database"""
+    monkeypatch.setattr("utils.database.DB_FILE", temp_db_file)
     from utils.database import HoneytrapDatabase
     return HoneytrapDatabase()
